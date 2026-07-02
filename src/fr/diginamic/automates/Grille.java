@@ -76,21 +76,63 @@ public class Grille {
 
     }
 
-    public void genererGenerationSuivante() {
+    private boolean celluleVivanteSurUnBord() {
 
-        boolean[][] nouvelleGrille = new boolean[grille.length][grille[0].length];
+        int derniereLigne = grille.length - 1;
+        int derniereColonne = grille[0].length - 1;
+
+        for (int colonne = 0; colonne < grille[0].length; colonne++) {
+
+            if (grille[0][colonne] || grille[derniereLigne][colonne]) {
+                return true;
+            }
+        }
+
+        for (int ligne = 0; ligne < grille.length; ligne++) {
+
+            if (grille[ligne][0] || grille[ligne][derniereColonne]) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void agrandirGrille() {
+
+        boolean[][] nouvelleGrille =
+                new boolean[grille.length + 2][grille[0].length + 2];
 
         for (int ligne = 0; ligne < grille.length; ligne++) {
 
             for (int colonne = 0; colonne < grille[ligne].length; colonne++) {
 
-                nouvelleGrille[ligne][colonne] = seraVivante(ligne, colonne);
-
+                nouvelleGrille[ligne + 1][colonne + 1] = grille[ligne][colonne];
             }
         }
 
         this.grille = nouvelleGrille;
+    }
 
+    public void genererGenerationSuivante() {
+
+        if (celluleVivanteSurUnBord()) {
+            agrandirGrille();
+        }
+
+        boolean[][] nouvelleGrille =
+                new boolean[grille.length][grille[0].length];
+
+        for (int ligne = 0; ligne < grille.length; ligne++) {
+
+            for (int colonne = 0; colonne < grille[ligne].length; colonne++) {
+
+                nouvelleGrille[ligne][colonne] =
+                        seraVivante(ligne, colonne);
+            }
+        }
+
+        this.grille = nouvelleGrille;
     }
 
 
