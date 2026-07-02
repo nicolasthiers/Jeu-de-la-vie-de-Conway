@@ -72,18 +72,31 @@ public class JeuDeLaVie {
 
             Grille grille = LecteurConfiguration.lire(chemin);
 
-            for (int generation = 1; generation <= 10; generation++) {
+            for (int generation = 1; generation <= 100; generation++) {
+
+                nettoyerConsole();
 
                 System.out.println("Génération " + generation);
                 grille.afficher();
 
                 grille.genererGenerationSuivante();
 
-                System.out.println();
+                try {
+                    Thread.sleep(300);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
             }
         }
 
         scanner.close();
+    }
+
+
+    private static void nettoyerConsole() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
     }
 
 }
