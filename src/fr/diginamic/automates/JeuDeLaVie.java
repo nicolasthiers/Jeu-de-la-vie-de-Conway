@@ -76,13 +76,13 @@ public class JeuDeLaVie {
 
                 nettoyerConsole();
 
-                System.out.println("Génération " + generation);
+//                System.out.println("Génération " + generation);
                 grille.afficher();
 
                 grille.genererGenerationSuivante();
 
                 try {
-                    Thread.sleep(300);
+                    Thread.sleep(90);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     break;
